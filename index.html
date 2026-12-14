@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debjit’s Momo House – Hot momos, steamed to order</title>
+<meta name="claude:search" content="Demo ordering site for Debjit’s Momo House, a momo shop. Browse veg, paneer and chicken momos plus french fries and combos, add items to a cart and place a demo order. Bright, steamy street-food look with an animated hero, scrolling offer banner, live order ticker, add-to-cart flying effect, free-delivery progress bar, delivery address, payment method choice, WhatsApp order sending, how-it-works steps, sample reviews and an illustrated bamboo steamer hero, and confetti on order. Similar to a food delivery or cloud kitchen menu page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA;--surface:#FFFFFF;--ink:#2B1B17;--muted:#6A5953;--line:#E4DFDC;
+  --red:#D62828;--gold:#F5B700;--green:#1E9E55;--hero:#FFE3DD;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15100E;--surface:#221A17;--ink:#F7EFEB;--muted:#B8A8A1;--line:#3A2E29;--hero:#3A1A15;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15100E;--surface:#221A17;--ink:#F7EFEB;--muted:#B8A8A1;--line:#3A2E29;--hero:#3A1A15;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px}
+.logo{font-weight:800;font-size:clamp(18px,5.4vw,26px);line-height:1.1;color:var(--red);letter-spacing:-.5px}
+.cartbtn{background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.hero{background:var(--hero);border-radius:0 0 32px 32px;padding:34px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:18px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(44px,11vw,88px);line-height:.92;letter-spacing:-1.5px}
+.hero p{max-width:34ch;color:var(--muted);font-size:18px;margin-top:12px}
+.cta{display:inline-block;margin-top:20px;background:var(--red);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;text-decoration:none;font-size:17px}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--surface);border-radius:99px;padding:8px 16px 8px 12px;font-size:14px;min-height:40px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(30,158,85,.6)}100%{box-shadow:0 0 0 12px rgba(30,158,85,0)}}
+.stage{position:relative;height:230px;display:grid;place-items:center}
+.stage .m{font-size:150px;line-height:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.wisp{position:absolute;bottom:130px;width:34px;height:34px;border-radius:50%;background:#fff;opacity:0;filter:blur(9px);animation:rise 3.2s infinite}
+.wisp:nth-child(1){left:calc(50% - 50px)}.wisp:nth-child(2){left:calc(50% - 10px);animation-delay:1s}.wisp:nth-child(3){left:calc(50% + 28px);animation-delay:2s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translateY(-110px) scale(1.7);opacity:0}}
+@media (min-width:760px){.hero .wrap{grid-template-columns:1.2fr .8fr}.stage{height:300px}.stage .m{font-size:210px}.wisp{bottom:190px}}
+h2{font-weight:800;font-size:32px;margin:34px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 18px;font-weight:500;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));padding-bottom:120px}
+.card{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px}
+.tile{flex:none;width:104px;height:104px;border-radius:14px;display:grid;place-items:center;font-size:56px;background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.body{display:flex;flex-direction:column;flex:1;min-width:0}
+.top{display:flex;gap:8px;align-items:flex-start}
+.top h3{font-size:19px;line-height:1.15;font-weight:600}
+.mark{flex:none;width:16px;height:16px;border:2px solid;border-radius:3px;margin-top:3px;display:grid;place-items:center}
+.mark::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.mark.v{color:var(--green)}.mark.n{color:var(--red)}
+.body p{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.row b{font-size:19px}
+.add{background:var(--surface);color:var(--red);border:2px solid var(--red);border-radius:10px;padding:6px 22px;font-weight:700;min-height:40px}
+.step{display:inline-flex;align-items:center;background:var(--red);color:#fff;border-radius:10px;font-weight:700}
+.step button{width:40px;height:40px;font-size:20px;color:#fff}
+.step span{min-width:24px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));display:none}
+.bar.show{display:block}
+.bar button{display:flex;justify-content:space-between;width:100%;max-width:640px;margin:0 auto;background:var(--red);color:#fff;border-radius:16px;padding:16px 20px;font-weight:700;font-size:17px;box-shadow:0 8px 24px rgba(214,40,40,.35)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none}
+.veil.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.sheet h2{margin:0 0 10px;font-size:28px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line em{font-style:normal;font-weight:700}
+.tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+.tot.big{color:var(--ink);font-weight:700;font-size:20px;padding-top:10px}
+.sheet input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+.place{width:100%;margin-top:8px;background:var(--red);color:#fff;border-radius:14px;padding:15px;font-weight:700;font-size:17px}
+.link{display:block;margin:12px auto 0;color:var(--muted);text-decoration:underline;min-height:40px}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:76px;line-height:1}
+.note{color:var(--muted);font-size:13px;text-align:center;padding:0 18px 140px;margin-top:-90px}
+.hero{background:linear-gradient(120deg,var(--hero),color-mix(in srgb,var(--gold) 38%,var(--hero)),var(--hero));background-size:220% 220%;animation:drift 12s ease-in-out infinite}
+@keyframes drift{50%{background-position:100% 50%}}
+.hero h1 span{display:inline-block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(5deg)}}
+.fl{position:absolute;font-size:34px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(14deg)}}
+.cta{animation:wob 2.8s infinite}
+@keyframes wob{0%,84%,100%{transform:none}89%{transform:scale(1.08) rotate(-2deg)}94%{transform:scale(1.04) rotate(2deg)}}
+.mq{overflow:hidden;background:var(--red);color:#fff;font:600 19px/1 "Baloo 2",sans-serif;white-space:nowrap;padding:12px 0;margin-top:18px;word-spacing:.35em}
+.mq div{display:inline-block;animation:slide 24s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.offer{background:#2B1B17;color:#fff;border-radius:14px;padding:11px 16px;margin-top:26px;font-weight:500}
+.offer b{color:var(--gold);font-variant-numeric:tabular-nums}
+.card{position:relative}
+.js .card{opacity:0}
+.js .card.in{opacity:1;animation:rev .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rev{from{opacity:0;transform:translateY(28px) scale(.95)}}
+.tile span{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .tile span{transform:scale(1.2) rotate(-8deg)}
+.tag{position:absolute;top:-9px;left:12px;z-index:1;background:var(--gold);color:#2B1B17;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.add,.step button{transition:transform .15s}
+.add:active,.step button:active{transform:scale(.88)}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .4s}
+.sheet textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;resize:none}
+.pays{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pays button{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-weight:500;min-height:44px}
+.pays button[aria-pressed="true"]{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--surface));font-weight:700}
+.stage svg.m{width:min(300px,80vw);height:auto;overflow:visible}
+@media (min-width:760px){.stage svg.m{width:380px}}
+.grid{padding-bottom:28px}
+.card{border-radius:24px;box-shadow:0 6px 18px rgba(43,27,23,.07)}
+.tile{border-radius:18px}
+.band{background:var(--surface);border-block:1px solid var(--line);margin-top:34px;padding:8px 0 34px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+.steps>div{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:18px;background:var(--bg)}
+.steps b{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-size:18px;margin-bottom:6px}
+.steps h3{font-size:20px;font-weight:600}.steps p{color:var(--muted);font-size:15px}
+.revs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}
+.revs blockquote{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.revs .st{color:var(--gold);letter-spacing:2px;display:block;margin-bottom:6px}
+.revs cite{display:block;margin-top:10px;color:var(--muted);font-style:normal;font-size:14px}
+footer.ft{background:#2B1B17;color:#fff;margin-top:38px;padding:38px 18px 120px;text-align:center}
+footer.ft .logo{font-size:32px;color:var(--gold)}
+footer.ft p{color:#D9CBC5;margin:8px 0 0}
+.wab{display:inline-block;margin-top:18px;background:#25D366;color:#0B2E16;font-weight:700;border-radius:99px;padding:14px 26px;text-decoration:none}
+footer.ft .fine{font-size:13px;margin-top:26px;opacity:.7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Debjit’s Momo House</span>
+  <button class="cartbtn" id="hcart" aria-label="Open cart">Cart (<span id="hcount">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span style="animation-delay:.1s">Hot</span> <span style="animation-delay:.25s">momos.</span><br><span style="animation-delay:.5s">Gone</span> <span style="animation-delay:.62s">in</span> <span style="animation-delay:.75s">minutes.</span></h1>
+      <p>Steamed, fried or tandoori. Folded fresh when you order, at your door in about 25 minutes.</p>
+      <a class="cta" href="#menu">See the menu</a><br>
+      <div class="live" aria-live="polite"><span class="dot"></span><span id="tick">Steaming now</span></div>
+    </div>
+    <div class="stage" aria-hidden="true"><span class="wisp"></span><span class="wisp"></span><span class="wisp"></span><svg class="m" viewBox="0 0 300 240" role="img" aria-label="Bamboo steamer full of momos"><defs><g id="mo"><path d="M0 0C-4-38 46-42 50 0C34 9 16 11 0 0Z" fill="#FFF7EA" stroke="#E4CCA6" stroke-width="2"/><path d="M8-26l5 13M19-31l2 16M31-30l-1 15M41-24l-5 12" stroke="#D8BB8C" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></defs><rect x="36" y="168" width="228" height="56" rx="16" fill="#C98E4B"/><path d="M36 196h228" stroke="#A86F32" stroke-width="3"/><path d="M80 168v56M120 168v56M180 168v56M220 168v56" stroke="#A86F32" stroke-width="2" opacity=".5"/><rect x="26" y="152" width="248" height="26" rx="13" fill="#E3AE68"/><use href="#mo" x="62" y="154"/><use href="#mo" x="124" y="150"/><use href="#mo" x="188" y="154"/></svg><span class="fl" style="left:6%;top:10%">🌶️</span><span class="fl" style="right:6%;top:16%;animation-delay:-1.5s">🍟</span><span class="fl" style="left:12%;bottom:6%;animation-delay:-3s">🧄</span><span class="fl" style="right:10%;bottom:4%;animation-delay:-2s">🥢</span></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<main class="wrap" id="menu">
+  <div class="offer">⏱ Today’s deal: free delivery above ₹299. Ends in <b id="cd">09:59</b></div>
+  <h2>Pick your momos</h2>
+  <p class="sub"><span id="hour">18</span> orders in the last hour. Every plate has 6 pieces with spicy red chutney.</p>
+  <div class="chips" id="chips" role="group" aria-label="Menu categories"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<section class="band"><div class="wrap"><h2 style="margin-top:26px">How it works</h2><div class="steps"><div><b>1</b><h3>Pick your plate</h3><p>Choose momos and sides, then add them to your cart.</p></div><div><b>2</b><h3>Send it on WhatsApp</h3><p>Your order reaches the shop with your address and payment choice.</p></div><div><b>3</b><h3>Eat them hot</h3><p>Folded and steamed fresh, then brought to your door.</p></div></div></div></section>
+<section class="wrap"><h2>What people say</h2><div class="revs"><blockquote><span class="st" aria-label="5 stars">★★★★★</span>Softest momos around, and that red chutney is dangerous.<cite>Riya S.</cite></blockquote><blockquote><span class="st" aria-label="5 stars">★★★★★</span>The peri-peri chicken momos are so good I ordered twice this week.<cite>Arjun M.</cite></blockquote><blockquote><span class="st" aria-label="5 stars">★★★★★</span>Paneer tandoori momos, charred just right. Fries came crisp too.<cite>Sneha D.</cite></blockquote></div></section>
+<footer class="ft"><span class="logo">Debjit’s Momo House</span><p>Fresh momos, folded and steamed to order.</p><a class="wab" href="https://wa.me/919332978995?text=Hi%2C%20I%20want%20to%20order%20momos." target="_blank" rel="noopener">Order on WhatsApp</a><p class="fine">Demo site with sample prices and reviews. © Debjit’s Momo House</p></footer>
+
+<div class="bar" id="bar"><button id="bcart"><span><span id="bcount">0</span> items</span><span>View cart · <span id="bsum">₹0</span></span></button></div>
+<div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Your cart"></div></div>
+
+<script>
+var M=[
+{id:1,n:"Veg Steam Momos",cat:"veg",k:"v",e:"🥟",c:"#1E9E55",p:80,d:"Cabbage, carrot and spring onion, steamed soft."},
+{id:2,n:"Veg Fried Momos",cat:"veg",k:"v",e:"🥟",c:"#1E9E55",p:100,d:"Crisp golden shell tossed in garlic."},
+{id:3,n:"Paneer Steam Momos",cat:"paneer",k:"v",e:"🥟",c:"#F5B700",p:120,d:"Spiced paneer and fresh coriander."},
+{id:4,n:"Paneer Tandoori Momos",cat:"paneer",k:"v",e:"🔥",c:"#F5B700",p:150,d:"Charred in the tandoor, with mint dip."},
+{id:5,n:"Chicken Steam Momos",cat:"chicken",k:"n",e:"🥟",c:"#E8590C",p:110,d:"Juicy chicken with ginger and pepper."},
+{id:6,n:"Chicken Fried Momos",cat:"chicken",k:"n",e:"🥟",c:"#E8590C",p:130,d:"Steamed first, then fried until crunchy."},
+{id:7,n:"Chicken Peri-Peri Momos",cat:"chicken",k:"n",e:"🌶️",c:"#D62828",p:150,d:"Tossed in smoky peri-peri masala."},
+{id:8,n:"Classic Salted Fries",cat:"fries",k:"v",e:"🍟",c:"#F5B700",p:80,d:"Hot, crisp and properly salted."},
+{id:9,n:"Peri-Peri Fries",cat:"fries",k:"v",e:"🍟",c:"#D62828",p:100,d:"Shaken in spicy peri-peri seasoning."},
+{id:10,n:"Cheesy Fries",cat:"fries",k:"v",e:"🧀",c:"#F5B700",p:120,d:"Loaded with melted cheese sauce."},
+{id:11,n:"Chicken Momos + Fries Combo",cat:"combo",k:"n",e:"🍽️",c:"#D62828",p:199,d:"6 chicken momos and classic fries. Saves ₹21."}
+];
+var CATS=[["all","🍽️ All"],["veg","🥬 Veg"],["paneer","🧀 Paneer"],["chicken","🍗 Chicken"],["fries","🍟 Fries"],["combo","💥 Combos"]];
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,TAG={3:"⭐ Most loved",4:"🔥 Chef’s pick",7:"🔥 Bestseller",10:"😍 Kids’ pick",11:"💸 Value combo"};
+document.documentElement.classList.add("js");
+var waURL="",pay="upi",F={},PL={upi:"UPI",card:"card",cod:"cash on delivery"},cat="all",cart={},view="cart",$=function(s){return document.querySelector(s)};
+var inr=function(n){return "₹"+n};
+function ctl(i){var q=cart[i.id]||0;
+  return q?'<span class="step"><button data-a="dec" data-id="'+i.id+'" aria-label="Remove one '+i.n+'">−</button><span>'+q+'</span><button data-a="inc" data-id="'+i.id+'" aria-label="Add one '+i.n+'">+</button></span>'
+          :'<button class="add" data-a="inc" data-id="'+i.id+'">Add</button>';}
+function card(i){return '<article class="card">'+(TAG[i.id]?'<span class="tag">'+TAG[i.id]+'</span>':'')+'<div class="tile" style="--c:'+i.c+'" aria-hidden="true">'+i.e+'</div><div class="body"><div class="top"><span class="mark '+i.k+'" title="'+(i.k=="v"?"Vegetarian":"Non-vegetarian")+'"></span><h3>'+i.n+'</h3></div><p>'+i.d+'</p><div class="row"><b>'+inr(i.p)+'</b><span data-for="'+i.id+'">'+ctl(i)+'</span></div></div></article>';}
+function menu(){$("#grid").innerHTML=M.filter(function(i){return cat=="all"||i.cat==cat}).map(card).join("");
+  var io=("IntersectionObserver" in window&&!RM)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
+  document.querySelectorAll(".card").forEach(function(c,n){c.style.animationDelay=(n%3)*80+"ms";if(io)io.observe(c);else c.classList.add("in")});}
+function chips(){$("#chips").innerHTML=CATS.map(function(c){return '<button class="chip" data-cat="'+c[0]+'" aria-pressed="'+(cat==c[0])+'">'+c[1]+'</button>'}).join("");}
+function sums(){var n=0,s=0;M.forEach(function(i){var q=cart[i.id]||0;n+=q;s+=q*i.p});return{n:n,s:s,d:(s>=299||!s)?0:20};}
+function cartUI(){var t=sums();$("#hcount").textContent=t.n;$("#bcount").textContent=t.n;$("#bsum").textContent=inr(t.s);$("#bar").classList.toggle("show",t.n>0&&!$("#veil").classList.contains("open"));}
+function sheet(){var t=sums(),h="";
+  if(view=="done"){h='<div class="done"><div class="big">🥟</div><h2>One last step</h2><p class="sub">Tap below to send your order to the shop on WhatsApp. They will confirm it and start steaming.</p><p class="sub">Payment: '+PL[pay]+'.</p><a class="place" style="display:block;text-decoration:none" href="'+waURL+'" target="_blank" rel="noopener">Send order on WhatsApp</a><button class="link" data-a="close">Back to menu</button></div>';}
+  else if(!t.n){h='<h2>Your cart</h2><p class="sub">Nothing here yet. Pick a plate of momos to start.</p><button class="place" data-a="close">Browse the menu</button>';}
+  else{h='<h2>Your cart</h2>'+M.filter(function(i){return cart[i.id]}).map(function(i){return '<div class="line"><div>'+i.n+'<br><em>'+inr(i.p*cart[i.id])+'</em></div><span class="step"><button data-a="sdec" data-id="'+i.id+'" aria-label="Remove one '+i.n+'">−</button><span>'+cart[i.id]+'</span><button data-a="sinc" data-id="'+i.id+'" aria-label="Add one '+i.n+'">+</button></span></div>'}).join("")
+   +'<div class="prog"><div style="width:'+Math.min(100,Math.round(t.s/2.99))+'%"></div></div><p class="sub" style="margin-top:8px">'+(t.s<299?'Add '+inr(299-t.s)+' more for free delivery':'Free delivery unlocked 🎉')+'</p><div class="tot" style="margin-top:10px"><span>Subtotal</span><span>'+inr(t.s)+'</span></div><div class="tot"><span>Delivery</span><span>'+(t.d?inr(t.d)+' (free above ₹299)':'Free')+'</span></div><div class="tot big"><span>Total</span><span>'+inr(t.s+t.d)+'</span></div>'
+   +'<input id="nm" placeholder="Your name" autocomplete="name"><input id="ph" placeholder="Phone number" inputmode="tel" autocomplete="tel"><textarea id="ad" rows="2" placeholder="Delivery address (house no., street, landmark)" autocomplete="street-address"></textarea><div class="pays" role="group" aria-label="Payment method"><button data-pay="upi" aria-pressed="'+(pay=="upi")+'">📲 UPI</button><button data-pay="card" aria-pressed="'+(pay=="card")+'">💳 Card</button><button data-pay="cod" aria-pressed="'+(pay=="cod")+'">💵 Cash on delivery</button></div><div class="err" id="err"></div><button class="place" data-a="place">Place order · '+inr(t.s+t.d)+'</button><button class="link" data-a="close">Keep browsing</button>';}
+  $("#sheet").innerHTML=h;["nm","ph","ad"].forEach(function(k){if($("#"+k))$("#"+k).value=F[k]||""});}
+function open(){view="cart";sheet();$("#veil").classList.add("open");cartUI();}
+function close(){$("#veil").classList.remove("open");if(view=="done"){cart={};menu();}view="cart";cartUI();}
+function change(id,d,inSheet){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
+  var i=M.filter(function(m){return m.id==id})[0];
+  document.querySelectorAll('[data-for="'+id+'"]').forEach(function(el){el.innerHTML=ctl(i)});
+  if(inSheet)sheet();cartUI();}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a],[data-cat],[data-pay],#hcart,#bcart,#veil");if(!b)return;
+  if(b.id=="hcart"||b.id=="bcart")return open();
+  if(b.id=="veil"){if(e.target.id=="veil")close();return;}
+  if(b.dataset.cat){cat=b.dataset.cat;chips();menu();return;}
+  if(b.dataset.pay){pay=b.dataset.pay;document.querySelectorAll("[data-pay]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.pay==pay)});return;}
+  var a=b.dataset.a,id=+b.dataset.id;
+  if(a=="inc"){fly(b,id);change(id,1);}else if(a=="dec")change(id,-1);
+  else if(a=="sinc")change(id,1,true);else if(a=="sdec")change(id,-1,true);
+  else if(a=="close")close();
+  else if(a=="place"){var n=$("#nm").value.trim(),p=$("#ph").value.replace(/\D/g,"");
+    if(!n){$("#err").textContent="Enter your name so we can call it out.";return;}
+    if(p.length<10){$("#err").textContent="Enter a 10-digit phone number.";return;}
+    if($("#ad").value.trim().length<8){$("#err").textContent="Enter your full delivery address.";return;}
+    waURL=wa();view="done";sheet();confetti();}
+});
+document.addEventListener("input",function(e){if(e.target.id)F[e.target.id]=e.target.value;});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("#veil").classList.contains("open"))close();});
+var names=["Riya","Arjun","Sneha","Imran","Pooja","Rohan","Ananya","Dev","Meera","Kabir"],hr=18,ti=0;
+function tick(){var m=M[Math.floor(Math.random()*M.length)],n=names[ti++%names.length];
+  $("#tick").textContent=n+" just ordered "+m.n;if(!RM)$("#tick").animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],300);}
+tick();setInterval(tick,3600);
+setInterval(function(){hr+=1;$("#hour").textContent=hr;},7000);
+var s0="🥟 Fresh folded 🔥 Steamed to order 🍟 Free delivery above ₹299 🌶️ Extra spicy chutney ",h0=s0.repeat(4);$("#mq").innerHTML=h0+h0;
+var left=599;setInterval(function(){left=left<=0?599:left-1;var m=Math.floor(left/60),s=left%60;$("#cd").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;},1000);
+function fly(b,id){if(RM)return;var r=b.getBoundingClientRect(),t=($("#bar").classList.contains("show")?$("#bcart"):$("#hcart")).getBoundingClientRect(),i=M.filter(function(m){return m.id==id})[0],s=document.createElement("span");
+  s.textContent=i.e;s.style.cssText="position:fixed;z-index:60;font-size:28px;pointer-events:none;left:"+r.left+"px;top:"+r.top+"px";document.body.appendChild(s);
+  s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(t.left+t.width/2-r.left)+"px,"+(t.top-r.top)+"px) scale(.4)",opacity:.6}],{duration:650,easing:"cubic-bezier(.5,-.3,.7,.6)"}).onfinish=function(){s.remove();$("#bcart").animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],240);};}
+function confetti(){if(RM)return;for(var n=0;n<36;n++){var s=document.createElement("span");s.textContent=["🥟","🍟","🎉","🌶️","✨"][n%5];s.style.cssText="position:fixed;z-index:70;top:-30px;pointer-events:none;left:"+Math.random()*innerWidth+"px;font-size:"+(20+Math.random()*18)+"px";document.body.appendChild(s);
+  s.animate([{transform:"translateY(0) rotate(0)",opacity:1},{transform:"translateY("+(innerHeight+60)+"px) rotate("+(Math.random()*720-360)+"deg)",opacity:.8}],{duration:1600+Math.random()*1400,delay:Math.random()*400,easing:"ease-in",fill:"backwards"}).onfinish=(function(el){return function(){el.remove()}})(s);}}
+function wa(){var t=sums(),L=M.filter(function(i){return cart[i.id]}).map(function(i){return cart[i.id]+" x "+i.n+" - "+inr(i.p*cart[i.id])}).join("\n");
+  var msg="New order - Debjit’s Momo House\n\n"+L+"\n\nSubtotal: "+inr(t.s)+"\nDelivery: "+(t.d?inr(t.d):"Free")+"\nTotal: "+inr(t.s+t.d)+"\nPayment: "+PL[pay]+"\n\nName: "+F.nm+"\nPhone: "+F.ph+"\nAddress: "+F.ad;
+  return "https://wa.me/919332978995?text="+encodeURIComponent(msg);}
+chips();menu();cartUI();
+</script>
+</body>
+</html>
